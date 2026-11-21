@@ -1,30 +1,34 @@
-# Dual-Universe Portfolio - GitHub Pages Deployment
+# Dark Knight Portfolio - GitHub Pages Deployment
 
-One developer, two worlds. The site opens on a **"Choose Your Universe"** gateway and lets visitors enter either:
+The site opens on a **snap intro**: name, title and a gold gauntlet. A click (or tap, Enter, Space) snaps - the intro turns to
+dust that drifts away, with a snap and a whoosh, and the Batman-themed portfolio (`batman.html`) appears underneath. Visitors
+see it once per browser tab; Escape skips it.
 
-| World | File | What it is |
-|---|---|---|
-| **The Dark Knight** | `batman.html` | The Batman-themed portfolio: same content, sections and links as before, restyled (Gotham skyline hero, glass cards, WebP images). The previous look is kept as `batman-classic.html`. |
-| **The Lost World** | `pirate.html` | An animated pirate treasure-map portfolio: *The Lost Developer's World*. |
+The earlier **dual-universe** setup - the "Choose Your Universe" gateway and the pirate world *The Lost Developer's World* - is
+kept but no longer linked from anywhere: `gateway-classic.html` (the old gateway) and `pirate.html` still open by their exact URL,
+both ask search engines not to index them, and the pirate world is out of the sitemap. See "Bring the pirate world back" below.
 
 Everything is plain static HTML/CSS/JS - no framework, no build step, no dependencies - and every path is relative, so it works
 under the GitHub Pages project path (`/Portfolio-Website/`) and on any other base.
 
 ## Files Structure
-- `index.html` - **Gateway** ("Choose Your Universe"). Randomly features one world per browser session; never auto-redirects.
-- `batman.html` - The Batman portfolio (this was `index.html` before the gateway existed; same content, same relative paths).
+- `index.html` - Main page. Sends visitors to `batman.html`: with `?snap` (the snap intro) the first time in a tab, and old
+  section links such as `/#projects` straight to that section.
+- `batman.html` - The Batman portfolio.
+- `snap/snap.js`, `snap/snap.css` - The snap intro (see below).
+- `gateway-classic.html` - The old "Choose Your Universe" gateway, kept unlinked (noindex).
 - `batman/polish.css`, `batman/polish.js` - Styles and behaviour of the polished `batman.html` (see below).
 - `batman/img/*.webp` - Optimised copies of the project / certificate / blog images used by `batman.html` (generated, see below).
 - `batman-classic.html` - The Batman page exactly as it was before the polish. Not linked from anywhere; open it directly to compare.
 - `styles.css`, `script.js` - Styles and behaviour of `batman-classic.html` (untouched originals; the polished page does not use them).
-- `pirate.html` - The pirate world: ocean backdrop, animated treasure map, navigation list, chapter container.
+- `pirate.html` - The pirate world (kept unlinked, noindex): ocean backdrop, animated treasure map, navigation list, chapter container.
 - `pirate/pirate.css`, `pirate/pirate.js` - Pirate styling and application logic (router, chapters, intro, audio).
 - `pirate/pirate-data.js` - Reads `batman.html` at runtime and turns every section into data for the pirate world.
 - `pirate/batman-snapshot.js` - `batman.html` as a script (generated, see below). Only used when the pirate world is opened straight from disk.
 - `pirate/thumbs/*.webp` - Small thumbnails for the pirate cards (generated, see below). Originals are never modified.
 - `universe/universe.js` - Shared session logic (50/50 featured pick, remembered world, legacy `#anchor` forwarding, switcher).
 - `universe/gateway.css`, `universe/gateway.js` - Gateway page.
-- `universe/switcher.css` - Floating "Switch universe" button injected into the Batman pages.
+- `universe/switcher.css` - Floating "Switch universe" button (no longer loaded by `batman.html`).
 - `universe/og-gateway.png` - Social preview image of the gateway; `og-image.png` - social preview of the Batman page.
 - `tools/make-thumbs.py` - Regenerates `pirate/thumbs/`, `batman/img/` and `pirate/batman-snapshot.js` (needs `pip install pillow`).
 - `tools/auto-projects.py`, `tools/auto-projects-state.json`, `images/projects/` - Weekly auto-added project cards (see below).
@@ -55,17 +59,29 @@ the original stays as the fallback. After adding a card with a new image run `py
 
 **Go back to the previous look:** copy `batman-classic.html` over `batman.html` (it uses `styles.css` and `script.js`, which are still here).
 
-## How the session logic works
-Stored in `sessionStorage` (one tab session), keys prefixed `spsUniverse:`:
-- `featured` - a fair coin flip (`crypto.getRandomValues`) made **once per session**, so refreshing never reshuffles it.
-- `chosen` - the last world the visitor actually entered. Once set it becomes the featured card ("Where you left off").
+## The snap intro
+- `index.html` remembers in `sessionStorage` (`spsSnap:seen`) that this tab has seen the intro, and opens `batman.html?snap`
+  only the first time. `snap/snap.js` is loaded at the very top of `batman.html`'s `<body>`: with `?snap` it mounts the intro
+  before the page paints and removes `?snap` from the address bar (a refresh shows the page); without it, it does nothing.
+- The snap itself: the gauntlet (an original SVG drawing in `snap.js`, seen from the back of the hand: four knuckle stones,
+  the big stone in its setting, one finger raised with the thumb curled onto it) squeezes for ~0.2 s, then the raised finger
+  slips off the thumb and folds into the palm (~0.1 s) while the thumb flicks up. The finger's plates
+  (`<g id="gt-f-0|1|2">`) are squashed by the cosine of their angle so they fold away from the viewer; the thumb joints
+  (`<g id="gt-thumb-0|1">`) rotate. `pose()` does both from `POSES` in `snap.js`. The snap sound and a spark fire at that
+  moment, and after a short beat the dust starts.
+- On a snap each intro line and the gauntlet are drawn on canvases whose pixels are dealt out over 14-18 layers - pixels further
+  right go to later layers - and the layers drift off one after another. The snap and whoosh are generated with Web Audio (no
+  audio files). `prefers-reduced-motion` gets a short fade instead of dust; Escape skips the intro.
+- The intro stands in for the Batman loading screen: `polish.js` waits for the `snap:reveal` event, so the hero animation starts
+  as the dust clears. Opening `batman.html` directly shows the normal loading screen.
+- Change the words on the intro in `snap/snap.js` (the `el.innerHTML` block).
 
-A new tab/session starts fresh and randomises again. Batman's own light/dark toggle lives in `localStorage`
-(`dark-knight-theme`) and is not affected. Old links such as `/#projects` are forwarded to the same section of the remembered
-world (Batman by default).
-
-On the Batman page a small floating **Switch universe** pill (bottom-left) lets visitors cross over at any time. It stays out of
-the first screen - where the hero copy reaches the bottom edge on laptops and phones - and fades in once the visitor scrolls.
+## Bring the pirate world back
+1. In `batman.html`, add `<link rel="stylesheet" href="universe/switcher.css">` to the `<head>` and
+   `<script src="universe/universe.js" data-universe="batman"></script>` after `batman/polish.js` (the "Switch universe" pill).
+2. To use the gateway as the main page again, copy `gateway-classic.html` over `index.html` (and set its robots tag back to
+   `index, follow`); or keep the snap intro and only add the pill.
+3. In `pirate.html` set `<meta name="robots" content="index, follow" />` again and add `pirate.html` back to `sitemap.xml`.
 
 ## Where the pirate world gets its content
 `batman.html` is the single source of truth. `pirate/pirate-data.js` fetches it, parses it with `DOMParser` and reads every card -
@@ -105,7 +121,7 @@ Double-click `index.html` - everything works from disk. Or serve the folder, whi
 To test the real GitHub Pages sub-path, serve the *parent* of a folder named `Portfolio-Website`.
 
 ## Routes (all plain files + hash links, so refresh/back/forward/deep links work on any static host)
-- `/` gateway - `/batman.html` Batman - `/pirate.html` pirate
+- `/` snap intro, then `/batman.html` (the portfolio) - unlinked: `/pirate.html` pirate, `/gateway-classic.html` old gateway
 - Pirate destinations: `pirate.html#captains-log`, `#arsenal`, `#arena`, `#treasure-islands`, `#game-seas`, `#hall-of-honors`,
   `#research-guild`, `#storytellers-cove`, `#broadcast`, `#dossier`, `#message`
 - Pirate project records: `pirate.html#treasure-islands/<project-slug>` (also `#game-seas/...`, `#hall-of-honors/...`)

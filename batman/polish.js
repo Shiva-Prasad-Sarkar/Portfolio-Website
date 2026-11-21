@@ -77,6 +77,11 @@
       if (screen) window.setTimeout(function () { if (screen.parentNode) screen.parentNode.removeChild(screen); }, 1100);
       heroStartCallbacks.splice(0).forEach(function (fn) { try { fn(); } catch (e) { /* keep going */ } });
     }
+    var snap = window.SPSSnap;
+    if (snap && snap.active) {   // the snap intro (snap/snap.js) stands in for the loader: the hero starts as its dust clears
+      if (snap.revealed) finish(); else d.addEventListener('snap:reveal', finish);
+      return;
+    }
     if (!screen) { finish(); return; }
     var quotes = [
       '"It\'s not who I am underneath, but what I do that defines me."',
