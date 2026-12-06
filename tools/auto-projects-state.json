@@ -88,6 +88,16 @@
         "+1 project word \"Classification\""
       ]
     },
+    "1484469525": {
+      "fp": "cc68e121f4a0",
+      "name": "Moshari",
+      "score": -2,
+      "verdict": "skipped",
+      "why": [
+        "-1 no description",
+        "-1 no README"
+      ]
+    },
     "732539039": {
       "fp": "5a979970abd8",
       "name": "CSE---LAB",
@@ -214,5 +224,5 @@
       ]
     }
   },
-  "last_run": "2026-11-29T11:40:01+00:00"
+  "last_run": "2026-12-06T11:33:14+00:00"
 }
