@@ -874,6 +874,36 @@ main > section:not(.hero)::before { content: ""; position: absolute; top: 0; lef
 .see-more-btn .icon .ic { width: 18px; height: 18px; margin: 0; stroke-width: 2.2; }
 .see-more-btn.active .icon { transform: rotate(180deg); }
 
+/* ----- project category filter (shown only once polish.js has wired it) ----- */
+.project-filters { display: none; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0 0 2rem; }
+.project-filters.ready { display: flex; }
+.pf-chip {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 42px; padding: .55rem 1.1rem; border: 0; border-radius: 999px; cursor: pointer;
+  font: 700 .78rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2);
+  background: var(--glass); box-shadow: inset 0 0 0 1px rgba(255, 201, 40, .28);
+  transition: color .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.pf-chip[hidden], .see-more-container[hidden] { display: none; }
+@media (max-width: 520px) {
+  .project-filters { gap: .45rem; }
+  .pf-chip { min-height: 40px; padding: .45rem .75rem; gap: .4rem; font-size: .68rem; letter-spacing: .03em; }
+}
+.pf-count { font: 600 .68rem/1 var(--f-mono); opacity: .75; }
+@media (hover: hover) {
+  .pf-chip:hover { color: var(--gold-text); box-shadow: inset 0 0 0 1px rgba(255, 201, 40, .65); }
+}
+.pf-chip[aria-pressed="true"] { color: var(--on-gold); background: var(--gold-grad); box-shadow: 0 14px 28px -16px var(--gold-glow); }
+[data-theme="light"] .pf-chip:not([aria-pressed="true"]) { color: #7a5400; box-shadow: inset 0 0 0 1px rgba(138, 92, 0, .4); }
+#projects-grid.filtering .card { display: flex; }
+#projects-grid.filtering .card.cat-off { display: none; }
+/* the category sits next to the running number */
+#projects-grid .card[data-category="web"] h4::before { content: counter(card, decimal-leading-zero) " · Web app"; }
+#projects-grid .card[data-category="ai"] h4::before { content: counter(card, decimal-leading-zero) " · AI & research"; }
+#projects-grid .card[data-category="systems"] h4::before { content: counter(card, decimal-leading-zero) " · Systems & networks"; }
+#projects-grid .card[data-category="hardware"] h4::before { content: counter(card, decimal-leading-zero) " · Hardware & IoT"; }
+#projects-grid .card[data-category="tools"] h4::before { content: counter(card, decimal-leading-zero) " · Tools & scripts"; }
+#projects-grid .card h4::before { text-transform: uppercase; }
+
 /* hover-scoped */
 
 /* ==========================================================================
@@ -1112,7 +1142,7 @@ html.batmode { filter: hue-rotate(45deg) saturate(1.5); }
 }
 
 @media print {
-  .loading-screen, .falling-icons, .grain, .scroll-progress, .hero-scene, .foot-scene, header, .mobile-nav, .to-top, .toast, .signal-fx, .modal, #universe-switcher, .see-more-container { display: none !important; }
+  .loading-screen, .falling-icons, .grain, .scroll-progress, .hero-scene, .foot-scene, header, .mobile-nav, .to-top, .toast, .signal-fx, .modal, #universe-switcher, .see-more-container, .project-filters { display: none !important; }
   body, html { background: #fff !important; color: #000 !important; }
   body::before { display: none; }
   .main-content, .js .rv, .js .section-header, .js .skill-category, .js .card, .js .cv-card, .js .contact-card, .js .stat-card, .js .platforms-section { opacity: 1 !important; translate: none !important; }

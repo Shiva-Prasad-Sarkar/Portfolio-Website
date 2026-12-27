@@ -27,6 +27,9 @@ A repo is judged again only when it changes (push, description, demo URL or topi
 bare repo is picked up in the week its README lands. Once added, a card stays until the repo is deleted, made private,
 tagged `not-portfolio`, or linked somewhere else on the page.
 
+Each card gets a data-category for the filter buttons (see CATEGORIES); the topic `category-web`, `category-ai`,
+`category-systems`, `category-hardware` or `category-tools` overrides the guess.
+
 The block sits between the two `auto-projects` marker comments in #projects-grid (first run: right after the three
 featured cards, so it is behind See More). It is rewritten on every run, newest repo first - move the markers to move
 the block. To hand-edit a card, move it out of the block: a repo linked anywhere else on the page is never shown twice.
@@ -71,6 +74,15 @@ sys.dont_write_bytecode = True  # no tools/__pycache__ for the workflow to commi
 _spec = importlib.util.spec_from_file_location('make_thumbs', os.path.join(os.path.dirname(__file__), 'make-thumbs.py'))
 thumbs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(thumbs)
+
+# Project filters on the page (the buttons above #projects-grid). First match wins.
+CATEGORIES = {
+    'hardware': r'arduino|iot|embedded|sensors?|robot\w*|circuits?|electronics|esp32|raspberry pi',
+    'ai': r'machine ?learning|deep ?learning|classif\w*|segmentation|predict\w*|neural|nlp|bert|pytorch|tensorflow|disambiguation',
+    'systems': r'file ?system|operating systems?|compiler|kernel|assembly|microprocessor|network\w*|routing|cisco|socket',
+    'web': r'web ?\w*|site|next\.?js|react|mern|supabase|browser',
+    'tools': '',
+}
 
 # ------------------------------------------------------------------ judging
 PROJECT_WORDS = re.compile(
@@ -467,9 +479,29 @@ def save_picture(repo, im):
     return rel
 
 
+def category_of(repo):
+    """The filter a card belongs to (data-category). A topic `category-<key>` decides; else words, then the language."""
+    topics = [t.lower() for t in repo.get('topics') or []]
+    for t in topics:
+        if t.startswith('category-') and t[9:] in CATEGORIES:
+            return t[9:]
+    text = ' '.join(topics + [repo['name'], repo.get('description') or ''])
+    text = re.sub(r'[-_]+', ' ', text)
+    for key, words in CATEGORIES.items():
+        if words and re.search(r'\b(?:' + words + r')\b', text, re.I):
+            return key
+    language = repo.get('language')
+    if language == 'Jupyter Notebook':
+        return 'ai'
+    if demo_url(repo) and language in ('HTML', 'CSS', 'JavaScript', 'TypeScript', 'PHP'):
+        return 'web'
+    return 'tools'
+
+
 def describe(repo, md):
     return {'name': repo['name'], 'created_at': repo['created_at'], 'title': title_of(repo, md),
-            'desc': summary_of(repo, md), 'code': repo['html_url'], 'demo': demo_url(repo), 'fp': fingerprint(repo)}
+            'desc': summary_of(repo, md), 'code': repo['html_url'], 'demo': demo_url(repo), 'fp': fingerprint(repo),
+            'category': category_of(repo)}
 
 
 def card_html(c, nl):
@@ -478,7 +510,8 @@ def card_html(c, nl):
     data = data.replace('&', '&amp;').replace("'", '&#39;').replace('<', '&lt;').replace('>', '&gt;')
     lines = [
         f'<!-- auto: {c["name"].replace("--", "-")} -->',
-        f'<article class="card" tabindex="0" data-auto-repo="{e(c["name"])}" data-project=\'{data}\'>',
+        f'<article class="card" tabindex="0" data-category="{c.get("category", "tools")}" '
+        f'data-auto-repo="{e(c["name"])}" data-project=\'{data}\'>',
         f'  <picture><source type="image/webp" srcset="batman/img/{thumbs.slug(c["image"])}.webp">'
         f'<img loading="lazy" decoding="async" src="{e(c["image"])}" alt="{e(c["title"])} preview"></picture>',
         f'  <h4 aria-level="3">{e(c["title"], quote=False)}</h4>',

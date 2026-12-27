@@ -382,32 +382,39 @@
           <div class="section-divider"></div>
         </div>
 
+                <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="pf-chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="pf-chip" data-filter="web" aria-pressed="false">Web Apps</button>
+          <button type="button" class="pf-chip" data-filter="ai" aria-pressed="false">AI &amp; Research</button>
+          <button type="button" class="pf-chip" data-filter="systems" aria-pressed="false">Systems &amp; Networks</button>
+          <button type="button" class="pf-chip" data-filter="hardware" aria-pressed="false">Hardware &amp; IoT</button>
+          <button type="button" class="pf-chip" data-filter="tools" aria-pressed="false">Tools &amp; Scripts</button>
+        </div>
+
         <div class="projects-grid" id="projects-grid">
 
-          <!-- Roaming Sonic -->
-        <article class="card" tabindex="0" data-project='{"title":"Roaming Sonic - Travel &amp; Tour Management System","img":"roaming-sonic.png","desc":"A comprehensive MERN stack travel and tour management platform for Bangladesh with tour packages, hotel bookings, bus tickets, guide services, AI chatbot, and referral rewards system."}'>
+        <!-- ===== Featured ===== -->
+        <article class="card" tabindex="0" data-category="web" data-project='{"title":"Roaming Sonic - Travel &amp; Tour Management System","img":"roaming.png","desc":"A comprehensive MERN stack travel and tour management platform for Bangladesh with tour packages, hotel bookings, bus tickets, guide services, AI chatbot, and referral rewards system."}'>
           <picture><source type="image/webp" srcset="batman/img/roaming.webp"><img loading="lazy" decoding="async" src="roaming.png" alt="Roaming Sonic Travel Platform"></picture>
           <h4 aria-level="3">Roaming Sonic – Travel & Tour Management System</h4>
           <p>A comprehensive MERN stack travel and tour management platform for Bangladesh. Features tour packages, hotel bookings, bus tickets, guide services, AI chatbot, budget estimator, and referral rewards system.</p>
           <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Roaming-Sonic" target="_blank">View Code</a>
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/roaming_sonic" target="_blank">View Code</a>
             <a class="btn" href="https://roaming-sonic-black.vercel.app/" target="_blank">View Demo</a>
           </div>
         </article>
 
-          <!-- Hirelocal -->
-          <article class="card" tabindex="0" data-project='{"title":"HireLocal","img":"hirelo.png","desc":"A smart service marketplace that connects customers with skilled workers. It uses AI to match customer needs with the right service category, while providing filters for location, budget, availability, verification, ratings, and experience."}'>
+        <article class="card" tabindex="0" data-category="web" data-project='{"title":"HireLocal","img":"hirelo.png","desc":"A smart service marketplace that connects customers with skilled workers. It uses AI to match customer needs with the right service category, while providing filters for location, budget, availability, verification, ratings, and experience."}'>
           <picture><source type="image/webp" srcset="batman/img/hirelo.webp"><img loading="lazy" decoding="async" src="hirelo.png" alt="Hirelocal Platform"></picture>
           <h4 aria-level="3">HireLocal</h4>
-          <p>HireLocal is a nextjs based smart local service marketplace that connects customers with skilled workers. It uses AI to match customer needs with the right service category, while providing filters for location, budget, availability, verification, ratings, and experience..</p>
+          <p>HireLocal is a nextjs based smart local service marketplace that connects customers with skilled workers. It uses AI to match customer needs with the right service category, while providing filters for location, budget, availability, verification, ratings, and experience.</p>
           <div class="card-actions">
             <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/CSE471-PROJECT" target="_blank">View Code</a>
             <a class="btn" href="https://cse471-project-6feo.onrender.com/" target="_blank">View Demo</a>
           </div>
         </article>
 
-        <!-- TutorSpace -->
-        <article class="card" tabindex="0" data-project='{"title":"TutorSpace – Tutoring Management Platform","img":"tutorspace.png","desc":"A full-stack tutoring management platform built with Next.js and Supabase. Teachers create classes with invite codes, assign and grade homework, run exams, track attendance, and message students in real-time."}'>
+        <article class="card" tabindex="0" data-category="web" data-project='{"title":"TutorSpace – Tutoring Management Platform","img":"tutorspace.png","desc":"A full-stack tutoring management platform built with Next.js and Supabase. Teachers create classes with invite codes, assign and grade homework, run exams, track attendance, and message students in real-time."}'>
           <picture><source type="image/webp" srcset="batman/img/tutorspace.webp"><img loading="lazy" decoding="async" src="tutorspace.png" alt="TutorSpace tutoring platform"></picture>
           <h4 aria-level="3">TutorSpace – Tutoring Management Platform</h4>
           <p>A full-stack web app built with Next.js, TypeScript, and Supabase. Teachers can create classes with invite codes, assign and grade homework, run exams, track attendance, and message students in real-time. Features row-level security, dark mode, and mobile-first responsive design.</p>
@@ -418,62 +425,30 @@
         </article>
 
         <!-- auto-projects:start - the cards up to the end marker are written by tools/auto-projects.py -->
-
-        <!-- auto: MessMate -->
-        <article class="card" tabindex="0" data-auto-repo="MessMate" data-project='{"title": "MessMate", "img": "images/projects/gh-messmate.jpg", "desc": "The meal system for your mess, without the khata and the arguments."}'>
-          <picture><source type="image/webp" srcset="batman/img/gh-messmate.webp"><img loading="lazy" decoding="async" src="images/projects/gh-messmate.jpg" alt="MessMate preview"></picture>
-          <h4 aria-level="3">MessMate</h4>
-          <p>The meal system for your mess, without the khata and the arguments.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/MessMate" target="_blank">View Code</a>
-          </div>
-        </article>
-
-        <!-- auto: pentranslate -->
-        <article class="card" tabindex="0" data-auto-repo="pentranslate" data-project='{"title": "PenTranslate — English → Bangla PDF reader", "img": "images/projects/gh-pentranslate.jpg", "desc": "Underline English text in any PDF with a pen and see its Bangla meaning. Works with scanned PDFs."}'>
-          <picture><source type="image/webp" srcset="batman/img/gh-pentranslate.webp"><img loading="lazy" decoding="async" src="images/projects/gh-pentranslate.jpg" alt="PenTranslate — English → Bangla PDF reader preview"></picture>
-          <h4 aria-level="3">PenTranslate — English → Bangla PDF reader</h4>
-          <p>Underline English text in any PDF with a pen and see its Bangla meaning. Works with scanned PDFs.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/pentranslate" target="_blank">View Code</a>
-          </div>
-        </article>
-
-        <!-- auto: metadata-journaling -->
-        <article class="card" tabindex="0" data-auto-repo="metadata-journaling" data-project='{"title": "Metadata Journaling Filesystem (CSE321 Project)", "img": "images/projects/gh-metadata-journaling.jpg", "desc": "Metadata-journaled virtual filesystem with consistency validation and crash recovery — CSE321 Operating Systems project."}'>
-          <picture><source type="image/webp" srcset="batman/img/gh-metadata-journaling.webp"><img loading="lazy" decoding="async" src="images/projects/gh-metadata-journaling.jpg" alt="Metadata Journaling Filesystem (CSE321 Project) preview"></picture>
-          <h4 aria-level="3">Metadata Journaling Filesystem (CSE321 Project)</h4>
-          <p>Metadata-journaled virtual filesystem with consistency validation and crash recovery — CSE321 Operating Systems project.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/metadata-journaling" target="_blank">View Code</a>
-          </div>
-        </article>
-
-        <!-- auto: pet-segmentation-classification -->
-        <article class="card" tabindex="0" data-auto-repo="pet-segmentation-classification" data-project='{"title": "Pet Segmentation Classification", "img": "images/projects/gh-pet-segmentation-classification.jpg", "desc": "A PyTorch implementation for joint binary pet segmentation and 37-breed classification on the Oxford-IIIT Pet dataset using U-Net and Attention U-Net architectures."}'>
-          <picture><source type="image/webp" srcset="batman/img/gh-pet-segmentation-classification.webp"><img loading="lazy" decoding="async" src="images/projects/gh-pet-segmentation-classification.jpg" alt="Pet Segmentation Classification preview"></picture>
-          <h4 aria-level="3">Pet Segmentation Classification</h4>
-          <p>A PyTorch implementation for joint binary pet segmentation and 37-breed classification on the Oxford-IIIT Pet dataset using U-Net and Attention U-Net architectures.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/pet-segmentation-classification" target="_blank">View Code</a>
-          </div>
-        </article>
-
-        <!-- auto: Dataset-De-identification -->
-        <article class="card" tabindex="0" data-auto-repo="Dataset-De-identification" data-project='{"title": "Survey De-identification Tool", "img": "images/projects/gh-dataset-de-identification.jpg", "desc": "A lightweight Python script that removes personally identifiable information (PII) from survey datasets"}'>
-          <picture><source type="image/webp" srcset="batman/img/gh-dataset-de-identification.webp"><img loading="lazy" decoding="async" src="images/projects/gh-dataset-de-identification.jpg" alt="Survey De-identification Tool preview"></picture>
-          <h4 aria-level="3">Survey De-identification Tool</h4>
-          <p>A lightweight Python script that removes personally identifiable information (PII) from survey datasets</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Dataset-De-identification" target="_blank">View Code</a>
-          </div>
-        </article>
-
         <!-- auto-projects:end -->
 
+        <!-- ===== Web apps ===== -->
+        <article class="card" tabindex="0" data-category="web" data-project='{"title": "MessMate – Bachelor Mess Meal Manager", "img": "messmate.png", "desc": "A phone web app for running a shared mess: members switch meals on or off, take turns on market duty, get notices and see the meal rate and who owes whom. Installs like an app."}'>
+          <picture><img loading="lazy" decoding="async" src="messmate.png" alt="MessMate Today screen with notices and market duty"></picture>
+          <h4 aria-level="3">MessMate – Bachelor Mess Meal Manager</h4>
+          <p>A phone web app for running a shared mess: members switch meals on or off, take turns on market duty, get notices and see the meal rate and who owes whom. Installs like an app.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/mess_mate" target="_blank">View Code</a>
+            <a class="btn" href="https://messmate-nu-bice.vercel.app" target="_blank">View Demo</a>
+          </div>
+        </article>
 
- <!-- EcoGrow Nursery Management -->
-        <article class="card" tabindex="0" data-project='{"title":"EcoGrow Nursery Management System","img":"eco.png","desc":"A PHP and MySQL‑based system to manage nursery orders, events, and admin functionalities."}'>
+        <article class="card" tabindex="0" data-category="web" data-project='{"title": "PenTranslate – English to Bangla PDF Reader", "img": "pen.png", "desc": "Underline any English word or sentence in a PDF with a pen and see its Bangla meaning. Scanned PDFs are read with OCR, and the file stays in your browser."}'>
+          <picture><img loading="lazy" decoding="async" src="pen.png" alt="PenTranslate start screen with the pen toolbar"></picture>
+          <h4 aria-level="3">PenTranslate – English to Bangla PDF Reader</h4>
+          <p>Underline any English word or sentence in a PDF with a pen and see its Bangla meaning. Scanned PDFs are read with OCR, and the file stays in your browser.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/pentranslate" target="_blank">View Code</a>
+            <a class="btn" href="https://shiva-prasad-sarkar.github.io/pentranslate/" target="_blank">Try It</a>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="web" data-project='{"title":"EcoGrow Nursery Management System","img":"eco.png","desc":"A PHP and MySQL‑based system to manage nursery orders, events, and admin functionalities."}'>
           <picture><source type="image/webp" srcset="batman/img/eco.webp"><img loading="lazy" decoding="async" src="eco.png" alt="EcoGrow project screenshot"></picture>
           <h4 aria-level="3">EcoGrow Nursery Management System</h4>
           <p>A PHP and MySQL‑based system to manage nursery orders, events, and admin functionalities.</p>
@@ -483,137 +458,17 @@
           </div>
         </article>
 
-
-
-
-        <!-- Smart Mobile Plant Health Sentinel -->
-        <article class="card" tabindex="0" data-project='{"title":"The Smart Mobile Plant Health Sentinel","img":"plant-sentinel.png","desc":"An Arduino-based autonomous mobile robot (CSE461 – Intro to Robotics at BRAC University) that monitors plant health through intelligent irrigation and obstacle-aware navigation. Checks soil moisture and waters plants only when dry."}'>
-          <picture><source type="image/webp" srcset="batman/img/plant-sentinel.webp"><img loading="lazy" decoding="async" src="plant-sentinel.png" alt="Smart Mobile Plant Health Sentinel robot"></picture>
-          <h4 aria-level="3">The Smart Mobile Plant Health Sentinel</h4>
-          <p>An Arduino-based autonomous garden robot (CSE461 – Intro to Robotics, BRAC University). Navigates independently, checks soil moisture via sensors, and waters plants only when dry. An ultrasonic sensor detects obstacles and triggers a buzzer alarm, minimizing water waste.</p>
+        <article class="card" tabindex="0" data-category="web" data-project='{"title":"MATRIX Academic Prep – Tangail","img":"matrix-prep.png","desc":"A bilingual static website for Matrix Academic Centre in Tangail — a BUET-graduate-led coaching center for HSC Math and Physics prep with small batches of 15–20 students."}'>
+          <picture><source type="image/webp" srcset="batman/img/matrix-prep.webp"><img loading="lazy" decoding="async" src="matrix-prep.png" alt="MATRIX Academic Prep Tangail"></picture>
+          <h4 aria-level="3">MATRIX Academic Prep – Tangail</h4>
+          <p>A bilingual (English/Bengali) marketing site for a BUET-graduate-led coaching centre in Tangail offering HSC Math and Physics prep. Features course offerings, pricing (1,500–3,000 BDT/month), batch schedules, instructor profile, and online Google Form registration.</p>
           <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/The-Smart-Mobile-Plant-Health-Sentinel" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview Plant Health Sentinel">Preview</button>
-          </div>
-        </article>
-          
-
-        <!-- Malcolm Family Network -->
-        <article class="card" tabindex="0" data-project='{"title":"Malcolm Family Network – Cisco Packet Tracer Project","img":"malcolm-network.png","desc":"An enterprise-grade network design in Cisco Packet Tracer spanning 6 zones. Implements VLSM subnetting, hybrid routing (RIPv2 + static), DHCP, DNS, web hosting, and email servers on a 10.14.0.0/16 base address."}'>
-          <picture><source type="image/webp" srcset="batman/img/malcolm-network.webp"><img loading="lazy" decoding="async" src="malcolm-network.png" alt="Malcolm Family Network Cisco Packet Tracer"></picture>
-          <h4 aria-level="3">Malcolm Family Network – Cisco Packet Tracer Project</h4>
-          <p>A comprehensive enterprise-grade network design in Cisco Packet Tracer spanning 6 zones (school lab, military academy, creative lab, kitchen, workplace, home). Implements VLSM subnetting, hybrid routing (RIPv2 + static/floating), DHCP, DNS, web hosting, and email servers on a 10.14.0.0/16 base address.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/malcolm-family-network-cisco-packet-tracer-project" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview Malcolm Network">Preview</button>
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/MATRIXAcademicPrep-Tangail" target="_blank">View Code</a>
+            <a class="btn" href="https://shiva-prasad-sarkar.github.io/MATRIXAcademicPrep-Tangail/" target="_blank">View Site</a>
           </div>
         </article>
 
-          <!-- YouTube Playlist Length Calculator -->
-        <article class="card" tabindex="0" data-project='{"title":"YouTube Playlist Length Calculator","img":"you.png","desc":"A Python script that calculates the total length of a YouTube playlist using the YouTube Data API."}'>
-          <picture><source type="image/webp" srcset="batman/img/you.webp"><img loading="lazy" decoding="async" src="you.png" alt="YouTube Playlist Calculator"></picture>
-          <h4 aria-level="3">YouTube Playlist Length Calculator</h4>
-          <p>A Python script that calculates the total length of a YouTube playlist using the YouTube Data API.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/YouTube-Playlist-Length" target="_blank">View Code</a>
-            <a class="btn" href="https://shiva-prasad-sarkar.github.io/YouTube-Playlist-Length/" target="_blank">Try It</a>
-          </div>
-        </article>
-
-        <!-- Charging Monitor -->
-        <article class="card" tabindex="0" data-project='{"title":"Charging Monitor","img":"charge.png","desc":"A Python application that monitors battery charging status and notifies when the battery is full."}'>
-          <picture><source type="image/webp" srcset="batman/img/charge.webp"><img loading="lazy" decoding="async" src="charge.png" alt="Charging Monitor screenshot"></picture>
-          <h4 aria-level="3">Charging Monitor</h4>
-          <p>A Python application that monitors battery charging status and notifies when the battery is full.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Charging-Monitor" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview Charging Monitor">Preview</button>
-          </div>
-        </article>
-
-        
-
-        <!-- Comparator - DLD Project -->
-        <article class="card" tabindex="0" data-project='{"title":"Comparator - DLD Project","img":"dld.png","desc":"Designed a digital comparator circuit using logic design tools and concepts from digital electronics coursework."}'>
-          <picture><source type="image/webp" srcset="batman/img/dld.webp"><img loading="lazy" decoding="async" src="dld.png" alt="DLD Comparator Project"></picture>
-          <h4 aria-level="3">Comparator - DLD Project</h4>
-          <p>Designed a digital comparator circuit using logic design tools and concepts from digital electronics coursework.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/CSE260-Projects" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview DLD Project">Preview</button>
-          </div>
-        </article>
-
-        <!-- Damped Harmonic Oscillator -->
-        <article class="card" tabindex="0" data-project='{"title":"Damped Harmonic Oscillator","img":"dam.png","desc":"Simulated and visualized damped harmonic motion using Python libraries (NumPy, SciPy, Matplotlib)."}'>
-          <picture><source type="image/webp" srcset="batman/img/dam.webp"><img loading="lazy" decoding="async" src="dam.png" alt="Damped Harmonic Oscillator"></picture>
-          <h4 aria-level="3">Damped Harmonic Oscillator</h4>
-          <p>Simulated and visualized damped harmonic motion using Python libraries (NumPy, SciPy, Matplotlib).</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/MATH-LAB-PROJECT" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview Math Project">Preview</button>
-          </div>
-        </article>
-
-        <!-- Minibank Microprocessor Project -->
-        <article class="card" tabindex="0" data-project='{"title":"Minibank – Microprocessor Assembly Project","img":"minibank.png","desc":"Developed a simple banking system simulation using x86 assembly language."}'>
-          <picture><source type="image/webp" srcset="batman/img/minibank.webp"><img loading="lazy" decoding="async" src="minibank.png" alt="Minibank Project"></picture>
-          <h4 aria-level="3">Minibank – Microprocessor Assembly Project</h4>
-          <p>Developed a simple banking system simulation using x86 assembly language.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Microprocessor-" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview Minibank">Preview</button>
-          </div>
-        </article>
-
-        <!-- Mixed Signal Generator -->
-        <article class="card" tabindex="0" data-project='{"title":"Mixed Signal Generator","img":"signal.png","desc":"Designed and implemented sine, cosine, triangular, and square wave generators using Schmitt trigger and Wien bridge oscillator circuits."}'>
-          <picture><source type="image/webp" srcset="batman/img/350.webp"><img loading="lazy" decoding="async" src="350.jpeg" alt="Mixed Signal Generator"></picture>
-          <h4 aria-level="3">Mixed Signal Generator – Analog Electronics Project</h4>
-          <p>Designed and implemented sine, cosine, triangular, and square wave generators using Schmitt trigger and Wien bridge oscillator circuits with op-amps.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Mixed-Signal-Generator" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview Signal Generator">Preview</button>
-          </div>
-        </article>
-
-        <!-- Heart Disease Prediction -->
-        <article class="card" tabindex="0" data-project='{"title":"Heart Disease Prediction","img":"heart.png","desc":"Built a machine learning model to predict the likelihood of heart disease using clinical datasets and classification algorithms."}'>
-          <picture><source type="image/webp" srcset="batman/img/heart.webp"><img loading="lazy" decoding="async" src="heart.png" alt="Heart Disease Prediction ML"></picture>
-          <h4 aria-level="3">Heart Disease Prediction – Machine Learning Project</h4>
-          <p>Built a machine learning model to predict the likelihood of heart disease using clinical datasets and classification algorithms.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/ML-Project" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview ML Project">Preview</button>
-          </div>
-        </article>
-
-        
-
-        <!-- Smart Library System -->
-        <article class="card" tabindex="0" data-project='{"title":"Smart Library Study Table Monitoring System","img":"library-system.png","desc":"An Arduino Uno-based system combining noise monitoring and occupancy detection for library study tables. Uses dual sensors for 95% accurate presence detection and 5-stage progressive alerts."}'>
-          <picture><source type="image/webp" srcset="batman/img/sls.webp"><img loading="lazy" decoding="async" src="sls.jpg" alt="Smart Library Monitoring System"></picture>
-          <h4 aria-level="3">Smart Library Study Table Monitoring System</h4>
-          <p>An Arduino Uno-based system combining noise monitoring and occupancy detection for library study tables. Uses dual sensors (ultrasonic + IR) for 95% accurate presence detection and a KY-038 sound sensor with 5-stage progressive alerts.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/CSE360_Smart-Library-Study-Table-Monitoring-System" target="_blank">View Code</a>
-            <button class="ghost preview-btn" aria-label="Preview Library System">Preview</button>
-          </div>
-        </article>
-
-        <!-- HappyBirthdayy -->
-        <article class="card" tabindex="0" data-project='{"title":"HappyBirthdayy – Interactive Birthday Greeting","img":"happybirthday.png","desc":"An interactive birthday greeting web app with a scratch-card reveal mechanic, countdown timer, confetti animations, and personalized message generation with shareable QR codes."}'>
-          <picture><source type="image/webp" srcset="batman/img/happybirthday.webp"><img loading="lazy" decoding="async" src="happybirthday.png" alt="HappyBirthdayy interactive greeting"></picture>
-          <h4 aria-level="3">HappyBirthdayy – Interactive Birthday Greeting</h4>
-          <p>A fun birthday surprise app — fill in recipient details, craft a custom message, and present it as a scratch-card to uncover. Features a live countdown, confetti on arrival, daily rotating quotes, and a shareable link with QR code generation.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/HappyBirthdayy" target="_blank">View Code</a>
-            <a class="btn" href="https://shiva-prasad-sarkar.github.io/HappyBirthdayy/" target="_blank">Try It</a>
-          </div>
-        </article>
-
-        <!-- Free Lab Class Finder -->
-        <article class="card" tabindex="0" data-project='{"title":"Free Lab Class Finder","img":"freelabfinder.png","desc":"A simple web utility for BRAC University students to find available free laboratory slots, filtered by day and time block using a CSV schedule."}'>
+        <article class="card" tabindex="0" data-category="web" data-project='{"title":"Free Lab Class Finder","img":"freelabfinder.png","desc":"A simple web utility for BRAC University students to find available free laboratory slots, filtered by day and time block using a CSV schedule."}'>
           <picture><source type="image/webp" srcset="batman/img/freelabfinder.webp"><img loading="lazy" decoding="async" src="freelabfinder.png" alt="Free Lab Class Finder"></picture>
           <h4 aria-level="3">Free Lab Class Finder</h4>
           <p>A single-page utility for BRAC University students to find free lab slots by selecting a day (Sun–Sat) and time block (8 AM–5 PM). Backed by a CSV schedule with a link to the full Google Sheets routine for comprehensive viewing.</p>
@@ -623,8 +478,136 @@
           </div>
         </article>
 
-        <!-- Display Line Fixer -->
-        <article class="card" tabindex="0" data-project='{"title":"Display Line Fixer","img":"displaylinefixer.png","desc":"A minimal PyQt5 Windows app that creates a customizable always-on-top overlay to visually mask damaged screen areas — dead pixels, horizontal lines, or burn-in — without any hardware repair."}'>
+        <article class="card" tabindex="0" data-category="web" data-project='{"title":"HappyBirthdayy – Interactive Birthday Greeting","img":"happybirthday.png","desc":"An interactive birthday greeting web app with a scratch-card reveal mechanic, countdown timer, confetti animations, and personalized message generation with shareable QR codes."}'>
+          <picture><source type="image/webp" srcset="batman/img/happybirthday.webp"><img loading="lazy" decoding="async" src="happybirthday.png" alt="HappyBirthdayy interactive greeting"></picture>
+          <h4 aria-level="3">HappyBirthdayy – Interactive Birthday Greeting</h4>
+          <p>A fun birthday surprise app — fill in recipient details, craft a custom message, and present it as a scratch-card to uncover. Features a live countdown, confetti on arrival, daily rotating quotes, and a shareable link with QR code generation.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/HappyBirthdayy" target="_blank">View Code</a>
+            <a class="btn" href="https://shiva-prasad-sarkar.github.io/HappyBirthdayy/" target="_blank">Try It</a>
+          </div>
+        </article>
+
+        <!-- ===== AI and research ===== -->
+        <article class="card" tabindex="0" data-category="ai" data-project='{"title": "Bengali Karok–Bivokti Disambiguation", "img": "karok.png", "desc": "Code and results for our ISRC 2026 oral paper. A BanglaBERT model fed with grammar evidence finds the grammatical role of a Bengali noun, compared against rule-based and classical baselines."}'>
+          <picture><img loading="lazy" decoding="async" src="karok.png" alt="Two Bengali sentences where the same ending marks a place in one and a source in the other"></picture>
+          <h4 aria-level="3">Bengali Karok–Bivokti Disambiguation</h4>
+          <p>Code and results for our ISRC 2026 oral paper. A BanglaBERT model fed with grammar evidence finds the grammatical role of a Bengali noun, compared against rule-based and classical baselines.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/bangla-karok-bivokti" target="_blank">View Code</a>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="ai" data-project='{"title": "Pet Segmentation &amp; Breed Classification", "img": "petseg.png", "desc": "PyTorch U-Net and Attention U-Net models that separate a pet from its background and name one of 37 breeds, trained on the Oxford-IIIT Pet dataset with ablation studies."}'>
+          <picture><img loading="lazy" decoding="async" src="petseg.png" alt="Three pet photos above the masks the U-Net predicted for them"></picture>
+          <h4 aria-level="3">Pet Segmentation &amp; Breed Classification</h4>
+          <p>PyTorch U-Net and Attention U-Net models that separate a pet from its background and name one of 37 breeds, trained on the Oxford-IIIT Pet dataset with ablation studies.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/pet-segmentation-classification" target="_blank">View Code</a>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="ai" data-project='{"title": "Disaster Tweet Classification", "img": "tweets.png", "desc": "Sorts disaster tweets from the HumAID dataset into ten humanitarian categories, comparing classical TF-IDF models with bidirectional RNN, LSTM, GRU and BERT."}'>
+          <picture><img loading="lazy" decoding="async" src="tweets.png" alt="Bar chart of test macro-F1: BERT 0.77, ahead of four other models"></picture>
+          <h4 aria-level="3">Disaster Tweet Classification</h4>
+          <p>Sorts disaster tweets from the HumAID dataset into ten humanitarian categories, comparing classical TF-IDF models with bidirectional RNN, LSTM, GRU and BERT.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Humanitarian-Category-Classification-of-Disaster-Tweets" target="_blank">View Code</a>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="ai" data-project='{"title":"Heart Disease Prediction","img":"heart.png","desc":"Built a machine learning model to predict the likelihood of heart disease using clinical datasets and classification algorithms."}'>
+          <picture><source type="image/webp" srcset="batman/img/heart.webp"><img loading="lazy" decoding="async" src="heart.png" alt="Heart Disease Prediction ML"></picture>
+          <h4 aria-level="3">Heart Disease Prediction – Machine Learning Project</h4>
+          <p>Built a machine learning model to predict the likelihood of heart disease using clinical datasets and classification algorithms.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/ML-Project_Prediction-of-Heart-Disease" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview ML Project">Preview</button>
+          </div>
+        </article>
+
+        <!-- ===== Systems and networks ===== -->
+        <article class="card" tabindex="0" data-category="systems" data-project='{"title": "Metadata Journaling Filesystem", "img": "journal.png", "desc": "A virtual filesystem in C that journals metadata before writing it, so it can be checked for consistency and recovered after a crash. CSE321 Operating Systems project."}'>
+          <picture><img loading="lazy" decoding="async" src="journal.png" alt="Journaling steps: begin, log, commit, apply, and what happens after a crash"></picture>
+          <h4 aria-level="3">Metadata Journaling Filesystem</h4>
+          <p>A virtual filesystem in C that journals metadata before writing it, so it can be checked for consistency and recovered after a crash. CSE321 Operating Systems project.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/metadata-journaling" target="_blank">View Code</a>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="systems" data-project='{"title":"Malcolm Family Network – Cisco Packet Tracer Project","img":"malcolm-network.png","desc":"An enterprise-grade network design in Cisco Packet Tracer spanning 6 zones. Implements VLSM subnetting, hybrid routing (RIPv2 + static), DHCP, DNS, web hosting, and email servers on a 10.14.0.0/16 base address."}'>
+          <picture><source type="image/webp" srcset="batman/img/malcolm-network.webp"><img loading="lazy" decoding="async" src="malcolm-network.png" alt="Malcolm Family Network Cisco Packet Tracer"></picture>
+          <h4 aria-level="3">Malcolm Family Network – Cisco Packet Tracer Project</h4>
+          <p>A comprehensive enterprise-grade network design in Cisco Packet Tracer spanning 6 zones (school lab, military academy, creative lab, kitchen, workplace, home). Implements VLSM subnetting, hybrid routing (RIPv2 + static/floating), DHCP, DNS, web hosting, and email servers on a 10.14.0.0/16 base address.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/malcolm-family-network-cisco-packet-tracer-project" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview Malcolm Network">Preview</button>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="systems" data-project='{"title":"Minibank – Microprocessor Assembly Project","img":"minibank.png","desc":"Developed a simple banking system simulation using x86 assembly language."}'>
+          <picture><source type="image/webp" srcset="batman/img/minibank.webp"><img loading="lazy" decoding="async" src="minibank.png" alt="Minibank Project"></picture>
+          <h4 aria-level="3">Minibank – Microprocessor Assembly Project</h4>
+          <p>Developed a simple banking system simulation using x86 assembly language.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Microprocessor_Project-8086" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview Minibank">Preview</button>
+          </div>
+        </article>
+
+        <!-- ===== Hardware and IoT ===== -->
+        <article class="card" tabindex="0" data-category="hardware" data-project='{"title":"The Smart Mobile Plant Health Sentinel","img":"plant-sentinel.png","desc":"An Arduino-based autonomous mobile robot (CSE461 – Intro to Robotics at BRAC University) that monitors plant health through intelligent irrigation and obstacle-aware navigation. Checks soil moisture and waters plants only when dry."}'>
+          <picture><source type="image/webp" srcset="batman/img/plant-sentinel.webp"><img loading="lazy" decoding="async" src="plant-sentinel.png" alt="Smart Mobile Plant Health Sentinel robot"></picture>
+          <h4 aria-level="3">The Smart Mobile Plant Health Sentinel</h4>
+          <p>An Arduino-based autonomous garden robot (CSE461 – Intro to Robotics, BRAC University). Navigates independently, checks soil moisture via sensors, and waters plants only when dry. An ultrasonic sensor detects obstacles and triggers a buzzer alarm, minimizing water waste.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/The-Smart-Mobile-Plant-Health-Sentinel" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview Plant Health Sentinel">Preview</button>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="hardware" data-project='{"title":"Smart Library Study Table Monitoring System","img":"sls.jpg","desc":"An Arduino Uno-based system combining noise monitoring and occupancy detection for library study tables. Uses dual sensors for 95% accurate presence detection and 5-stage progressive alerts."}'>
+          <picture><source type="image/webp" srcset="batman/img/sls.webp"><img loading="lazy" decoding="async" src="sls.jpg" alt="Smart Library Monitoring System"></picture>
+          <h4 aria-level="3">Smart Library Study Table Monitoring System</h4>
+          <p>An Arduino Uno-based system combining noise monitoring and occupancy detection for library study tables. Uses dual sensors (ultrasonic + IR) for 95% accurate presence detection and a KY-038 sound sensor with 5-stage progressive alerts.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/CSE360_Smart-Library-Study-Table-Monitoring-System" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview Library System">Preview</button>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="hardware" data-project='{"title":"Mixed Signal Generator","img":"350.jpeg","desc":"Designed and implemented sine, cosine, triangular, and square wave generators using Schmitt trigger and Wien bridge oscillator circuits."}'>
+          <picture><source type="image/webp" srcset="batman/img/350.webp"><img loading="lazy" decoding="async" src="350.jpeg" alt="Mixed Signal Generator"></picture>
+          <h4 aria-level="3">Mixed Signal Generator – Analog Electronics Project</h4>
+          <p>Designed and implemented sine, cosine, triangular, and square wave generators using Schmitt trigger and Wien bridge oscillator circuits with op-amps.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Mixed-Signal-Generator" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview Signal Generator">Preview</button>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="hardware" data-project='{"title":"Comparator - DLD Project","img":"dld.png","desc":"Designed a digital comparator circuit using logic design tools and concepts from digital electronics coursework."}'>
+          <picture><source type="image/webp" srcset="batman/img/dld.webp"><img loading="lazy" decoding="async" src="dld.png" alt="DLD Comparator Project"></picture>
+          <h4 aria-level="3">Comparator - DLD Project</h4>
+          <p>Designed a digital comparator circuit using logic design tools and concepts from digital electronics coursework.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/DLD_Project_Comparator" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview DLD Project">Preview</button>
+          </div>
+        </article>
+
+        <!-- ===== Tools and scripts ===== -->
+        <article class="card" tabindex="0" data-category="tools" data-project='{"title": "Survey De-identification Tool", "img": "deid.png", "desc": "A Python script that removes personal information from survey CSV exports, gives each response a random anonymous ID and writes clean files that are safe to share."}'>
+          <picture><img loading="lazy" decoding="async" src="deid.png" alt="Made-up survey rows before and after removing personal data"></picture>
+          <h4 aria-level="3">Survey De-identification Tool</h4>
+          <p>A Python script that removes personal information from survey CSV exports, gives each response a random anonymous ID and writes clean files that are safe to share.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Dataset-De-identification" target="_blank">View Code</a>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="tools" data-project='{"title":"Display Line Fixer","img":"displaylinefixer.png","desc":"A minimal PyQt5 Windows app that creates a customizable always-on-top overlay to visually mask damaged screen areas — dead pixels, horizontal lines, or burn-in — without any hardware repair."}'>
           <picture><source type="image/webp" srcset="batman/img/displaylinefixer.webp"><img loading="lazy" decoding="async" src="displaylinefixer.png" alt="Display Line Fixer app"></picture>
           <h4 aria-level="3">Display Line Fixer</h4>
           <p>A minimal PyQt5 Windows app born out of a real problem — a black horizontal line on screen. Creates a borderless, always-on-top, click-through overlay that can be sized, positioned, and made semi-transparent to visually cover screen damage. No hardware repair needed.</p>
@@ -634,16 +617,36 @@
           </div>
         </article>
 
-        <!-- MATRIX Academic Prep -->
-        <article class="card" tabindex="0" data-project='{"title":"MATRIX Academic Prep – Tangail","img":"matrix-prep.png","desc":"A bilingual static website for Matrix Academic Centre in Tangail — a BUET-graduate-led coaching center for HSC Math and Physics prep with small batches of 15–20 students."}'>
-          <picture><source type="image/webp" srcset="batman/img/matrix-prep.webp"><img loading="lazy" decoding="async" src="matrix-prep.png" alt="MATRIX Academic Prep Tangail"></picture>
-          <h4 aria-level="3">MATRIX Academic Prep – Tangail</h4>
-          <p>A bilingual (English/Bengali) marketing site for a BUET-graduate-led coaching centre in Tangail offering HSC Math and Physics prep. Features course offerings, pricing (1,500–3,000 BDT/month), batch schedules, instructor profile, and online Google Form registration.</p>
+        <article class="card" tabindex="0" data-category="tools" data-project='{"title":"YouTube Playlist Length Calculator","img":"you.png","desc":"A Python script that calculates the total length of a YouTube playlist using the YouTube Data API."}'>
+          <picture><source type="image/webp" srcset="batman/img/you.webp"><img loading="lazy" decoding="async" src="you.png" alt="YouTube Playlist Calculator"></picture>
+          <h4 aria-level="3">YouTube Playlist Length Calculator</h4>
+          <p>A Python script that calculates the total length of a YouTube playlist using the YouTube Data API.</p>
           <div class="card-actions">
-            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/MATRIXAcademicPrep-Tangail" target="_blank">View Code</a>
-            <a class="btn" href="https://shiva-prasad-sarkar.github.io/MATRIXAcademicPrep-Tangail/" target="_blank">View Site</a>
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/YouTube-Playlist-Length" target="_blank">View Code</a>
+            <a class="btn" href="https://shiva-prasad-sarkar.github.io/YouTube-Playlist-Length/" target="_blank">Try It</a>
           </div>
         </article>
+
+        <article class="card" tabindex="0" data-category="tools" data-project='{"title":"Charging Monitor","img":"charge.png","desc":"A Python application that monitors battery charging status and notifies when the battery is full."}'>
+          <picture><source type="image/webp" srcset="batman/img/charge.webp"><img loading="lazy" decoding="async" src="charge.png" alt="Charging Monitor screenshot"></picture>
+          <h4 aria-level="3">Charging Monitor</h4>
+          <p>A Python application that monitors battery charging status and notifies when the battery is full.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Charging-Monitor" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview Charging Monitor">Preview</button>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-category="tools" data-project='{"title":"Damped Harmonic Oscillator","img":"dam.png","desc":"Simulated and visualized damped harmonic motion using Python libraries (NumPy, SciPy, Matplotlib)."}'>
+          <picture><source type="image/webp" srcset="batman/img/dam.webp"><img loading="lazy" decoding="async" src="dam.png" alt="Damped Harmonic Oscillator"></picture>
+          <h4 aria-level="3">Damped Harmonic Oscillator</h4>
+          <p>Simulated and visualized damped harmonic motion using Python libraries (NumPy, SciPy, Matplotlib).</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Integral-Calculus-and-Differential-Equations/blob/HEAD/Projects/MAT120_PROJECT%201%5BDamped_Harmonic_Oscillator%5D.ipynb" target="_blank">View Code</a>
+            <button class="ghost preview-btn" aria-label="Preview Math Project">Preview</button>
+          </div>
+        </article>
+
       </div>
 
       <!-- See More Button for Projects -->
@@ -666,12 +669,23 @@
         </div>
 
         <div class="projects-grid" id="mygames-grid">
+        <!-- Moshari -->
+        <div class="card">
+          <picture><img loading="lazy" decoding="async" src="moshari.png" alt="Moshari gameplay inside a mosquito net at night"></picture>
+          <h4 aria-level="3">Moshari: Mosquito Night</h4>
+          <p>A browser game about a hot Dhaka night: tie up the mosquito net, hunt by torchlight, slap or clap the mosquitoes and survive till sunrise. Plays with mouse or touch.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Moshari" target="_blank">View Code</a>
+            <a class="btn" href="https://shiva-prasad-sarkar.github.io/Moshari/" target="_blank">Play</a>
+          </div>
+        </div>
+
         <!-- 3D Space Shooter Game -->
         <div class="card">
           <picture><source type="image/webp" srcset="batman/img/space.webp"><img loading="lazy" decoding="async" src="space.png" alt="3D Space Shooter Game"></picture>
           <h4 aria-level="3">3D Space Shooter Game with OpenGL</h4>
           <p>A Python and PyOpenGL-based 3D space combat game featuring a player ship, enemies, bullets, a health system, and multiple camera perspectives.</p>
-          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Space_Shooter_OpenGL" target="_blank">View Game</a>
+          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/Space_Shooter_Game-OpenGL" target="_blank">View Game</a>
         </div>
 
         <!-- Catch the Diamond -->
@@ -679,7 +693,7 @@
           <picture><source type="image/webp" srcset="batman/img/catch.webp"><img loading="lazy" decoding="async" src="catch.png" alt="Catch the Diamond"></picture>
           <h4 aria-level="3">Catch the Diamond</h4>
           <p>Developed a Python and OpenGL-based game utilizing the Midpoint Line Drawing Algorithm, featuring multiple functionalities for enhanced graphical rendering.</p>
-          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/GAMES-AND-PROJECTS/tree/main" target="_blank">View Game</a>
+          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/GAMES/tree/main" target="_blank">View Game</a>
         </div>
 
         <!-- Enemy Shooter -->
@@ -687,7 +701,7 @@
           <picture><source type="image/webp" srcset="batman/img/enemy.webp"><img loading="lazy" decoding="async" src="enemy.png" alt="Enemy Shooter"></picture>
           <h4 aria-level="3">Enemy Shooter</h4>
           <p>Python and PyOpenGL based 3D action game featuring a player, multiple enemies, bullets, a health system, and multiple camera perspectives.</p>
-          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/GAMES-AND-PROJECTS/tree/main" target="_blank">View Game</a>
+          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/GAMES/tree/main" target="_blank">View Game</a>
         </div>
 
         <!-- Tic Tac Toe -->
@@ -695,7 +709,7 @@
           <picture><source type="image/webp" srcset="batman/img/tic.webp"><img loading="lazy" decoding="async" src="TIC.PNG" alt="Tic Tac Toe"></picture>
           <h4 aria-level="3">Tic Tac Toe</h4>
           <p>Developed a Python-based Tic Tac Toe game showcasing object-oriented programming concepts, including classes, encapsulation, and structured gameplay logic.</p>
-          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/GAMES-AND-PROJECTS/tree/main" target="_blank">View Game</a>
+          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/GAMES/tree/main" target="_blank">View Game</a>
         </div>
 
         <!-- Blinking Ball -->
@@ -703,7 +717,7 @@
           <picture><source type="image/webp" srcset="batman/img/blink.webp"><img loading="lazy" decoding="async" src="blink.png" alt="Blinking Ball"></picture>
           <h4 aria-level="3">Blinking Ball</h4>
           <p>Developed a Python and OpenGL-based game integrating multiple Python libraries and vector concepts for dynamic graphical rendering and interactive functionality.</p>
-          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/GAMES-AND-PROJECTS/tree/main" target="_blank">View Game</a>
+          <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar/GAMES/tree/main" target="_blank">View Game</a>
         </div>
       </div>
       

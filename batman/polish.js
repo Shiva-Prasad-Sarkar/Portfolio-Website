@@ -344,6 +344,36 @@
     });
   }
 
+  /* ------------------------------------------------------------------ project category filter (data-category on each card) */
+  function initFilters() {
+    var bar = $('.project-filters'), grid = d.getElementById('projects-grid');
+    if (!bar || !grid) return;
+    var cards = $$('.card', grid), chips = $$('.pf-chip', bar);
+    var more = $('.see-more-btn[data-section="projects-grid"]');
+    function inCategory(card, key) { return key === 'all' || card.getAttribute('data-category') === key; }
+    chips.forEach(function (chip) {
+      var key = chip.getAttribute('data-filter');
+      var total = cards.filter(function (c) { return inCategory(c, key); }).length;
+      if (!total) { chip.hidden = true; return; }
+      var count = d.createElement('span');
+      count.className = 'pf-count';
+      count.textContent = total;
+      chip.appendChild(count);
+      chip.addEventListener('click', function () {
+        var filtering = key !== 'all';       // a category shows all of its cards; "All" goes back to See More
+        grid.classList.toggle('filtering', filtering);
+        cards.forEach(function (c) {
+          var off = !inCategory(c, key);
+          c.classList.toggle('cat-off', off);
+          if (filtering && !off) c.classList.add('in');
+        });
+        if (more) more.parentNode.hidden = filtering;
+        chips.forEach(function (other) { other.setAttribute('aria-pressed', other === chip ? 'true' : 'false'); });
+      });
+    });
+    bar.classList.add('ready');
+  }
+
   /* ------------------------------------------------------------------ preview modal */
   function initModal() {
     var modal = $('#modal'), mClose = $('#modal-close');
@@ -464,7 +494,7 @@
   /* ------------------------------------------------------------------ boot */
   function boot() {
     [initLoader, initTheme, initMobileNav, initScroll, initActiveNav, initReveal, initCounters,
-     initHeroMotion, initCards, initModal, initContact, initKonami, initLinks].forEach(function (fn) {
+     initHeroMotion, initCards, initFilters, initModal, initContact, initKonami, initLinks].forEach(function (fn) {
       try { fn(); } catch (err) { if (window.console) console.error('[batman polish] ' + fn.name + ' failed:', err); }
     });
   }
