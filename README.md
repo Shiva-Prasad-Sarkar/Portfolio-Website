@@ -51,7 +51,10 @@ disabled, heading order and a few landmark / alt-text issues (axe-core reports 0
 **Hooks the pirate world relies on.** `pirate/pirate-data.js` reads `batman.html` with these selectors, so keep them when editing:
 `.hero h2 strong`, `.brand p`, `.hero .stat`, `.hero .avatar`, `.hero .cta-row a`, `#skills .skill-category`,
 `#problem-solving .platform-link / .stat-card a`, `#projects-grid .card` (with `h4`, `p`, `img`, `a.btn`, `.preview-btn`, `data-project`),
-`#cv .cv-card li` (with `strong`, `.cv-where`, `.cv-when`) and the `#connect` contact details.
+the first `#cv .cv-card` (the CV file: `.cv-info > p`, `.btn-primary`), `#cv .cv-card li` (with `strong`, `.cv-where`, `.cv-when`) and the `#connect` contact details.
+
+**CV.** `Shiva_Prasad_Sarkar_CV.pdf` in the root is the public copy: replace that file to update the CV. It leaves out the
+References section on purpose (other people's phone numbers and emails).
 
 **Images.** Cards use `<picture><source type="image/webp" srcset="batman/img/<slug>.webp"><img src="original.png" loading="lazy" ...></picture>`;
 the original stays as the fallback. After adding a card with a new image run `python tools/make-thumbs.py` and commit

@@ -65,7 +65,7 @@
   <style>html{background:#07080c}html[data-theme="light"]{background:#f6f3ec}</style>
   <noscript><style>.loading-screen{display:none!important}body.loading,body:not(.loaded){overflow:auto!important}body.loading .main-content{opacity:1!important}</style></noscript>
   <link rel="preload" as="image" type="image/webp" href="batman/img/sps.webp" fetchpriority="high">
-  <link rel="stylesheet" href="batman/polish.css?v=20261227b"><!-- change the number whenever polish.css or polish.js changes, so browsers do not mix an old copy with a new page -->
+  <link rel="stylesheet" href="batman/polish.css?v=20261227c"><!-- change the number whenever polish.css or polish.js changes, so browsers do not mix an old copy with a new page -->
   <link rel="stylesheet" href="snap/snap.css">
 </head>
 <body class="loading">
@@ -186,7 +186,7 @@
         <a href="#certificates" data-tooltip="Certificates" aria-label="Certificates"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></a>
         <a href="#videos" data-tooltip="Videos" aria-label="Videos"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-video"/></svg></a>
         <a href="#blogs" data-tooltip="Blogs" aria-label="Blogs"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg></a>
-        <a href="#cv" data-tooltip="Experience" aria-label="Experience"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg></a>
+        <a href="#cv" data-tooltip="CV" aria-label="CV"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-file"/></svg></a>
         <a href="#connect" data-tooltip="Contact" aria-label="Contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></a>
 
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Toggle theme"><svg class="ic tt-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ic tt-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span class="tt-label">Switch to Light Mode</span></button>
@@ -220,7 +220,7 @@
           <a href="#certificates" class="mobile-nav-link"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg> Achievements</a>
           <a href="#videos" class="mobile-nav-link"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-video"/></svg> Videos</a>
           <a href="#blogs" class="mobile-nav-link"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg> Blogs</a>
-          <a href="#cv" class="mobile-nav-link"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg> Experience</a>
+          <a href="#cv" class="mobile-nav-link"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-file"/></svg> CV</a>
           <a href="#connect" class="mobile-nav-link"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg> Contacts</a>
         </nav>
       </div>
@@ -256,6 +256,7 @@
 
         <div class="cta-row">
           <a class="btn" href="https://github.com/Shiva-Prasad-Sarkar" target="_blank"><svg class="ic fill" aria-hidden="true" focusable="false"><use href="#i-bat"/></svg> View My Works</a>
+          <a class="btn" href="Shiva_Prasad_Sarkar_CV.pdf" target="_blank"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-scroll"/></svg> View My CV</a>
           <a class="btn" href="https://www.youtube.com/@sps79" target="_blank"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clapper"/></svg> View My Channel</a>
         </div>
 
@@ -1005,12 +1006,22 @@
     <section id="cv" class="section">
       <div class="container">
         <div class="section-header">
-          <h3 class="section-subtitle"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-scroll"/></svg> Knight's Codex</h3>
-          <h2 class="section-title">Experience & Education</h2>
+          <h3 class="section-subtitle"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-scroll"/></svg> Knight's Codex - CV</h3>
+          <h2 class="section-title">The Dark Knight's Dossier</h2>
           <div class="section-divider"></div>
         </div>
 
         <div class="cv-grid">
+          <div class="cv-card cv-file">
+            <div class="cv-info">
+              <h4 aria-level="3"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-file"/></svg> Curriculum Vitae</h4>
+              <p>My full CV: skills, projects, experience and education in two pages.</p>
+            </div>
+            <div class="cv-actions">
+              <a class="btn btn-primary" href="Shiva_Prasad_Sarkar_CV.pdf" download="Shiva_Prasad_Sarkar_CV.pdf"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Download CV</a>
+              <a class="btn btn-secondary" href="Shiva_Prasad_Sarkar_CV.pdf" target="_blank"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-scroll"/></svg> View CV</a>
+            </div>
+          </div>
           <div class="cv-card">
             <h4 aria-level="3"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg> Experience</h4>
             <ul>
@@ -1146,6 +1157,7 @@
             <hr>
             <div class="contact-info">
               <p><strong><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg> Secure Line:</strong> shivaprasadsarkarsps@gmail.com</p>
+              <p><strong><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-file"/></svg> Dossier:</strong> <a class="ghost" href="Shiva_Prasad_Sarkar_CV.pdf" target="_blank">View CV</a> <a class="ghost" href="Shiva_Prasad_Sarkar_CV.pdf" download="Shiva_Prasad_Sarkar_CV.pdf">Download</a></p>
               <p><strong><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-flag"/></svg> Territory:</strong> Dhaka, Bangladesh</p>
               <p><strong><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-landmark"/></svg> Training Ground:</strong> BRAC University</p>
             </div>
@@ -1193,6 +1205,6 @@
       document.body.classList.add('loaded');
     });
   </script>
-  <script src="batman/polish.js?v=20261227b"></script>
+  <script src="batman/polish.js?v=20261227c"></script>
 </body>
 </html>

@@ -124,6 +124,8 @@
       return l;
     });
 
+    var cvCard = q('#cv .cv-card');            // the first card holds the CV file itself
+
     /* ---- contact ---- */
     var contactGroups = qa('#connect .social-category').map(function (g) {
       var links = qa('a.pill', g).map(function (a) {
@@ -143,6 +145,7 @@
       var map = { 'Secure Line': 'Email', 'Territory': 'Location', 'Training Ground': 'University' };
       return { label: map[label] || label, value: value, href: a ? abs(a.getAttribute('href')) : '' };
     });
+    info = info.filter(function (i) { return i.label !== 'Dossier'; });   // the CV has its own button
     var mail = q('#connect a[href^="mailto:"]');
 
     return {
@@ -175,6 +178,8 @@
       blogs: cards('#blogs-grid .card', 'b'),
       videos: cards('#videos .card', 'v'),
       cv: {
+        about: txt(q('.cv-info > p', cvCard)),
+        download: (function () { var a = q('.btn-primary', cvCard); return a ? linkInfo(a) : null; })(),
         highlights: qa('#cv .cv-card li').map(function (li) {
           return qa('strong, .cv-where, .cv-when', li).map(function (n) { return clean(txt(n)); }).join(' · ');
         })

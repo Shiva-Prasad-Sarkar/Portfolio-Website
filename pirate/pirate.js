@@ -74,7 +74,7 @@
     { slug: 'research-guild', roman: 'VII', name: 'The Research Guild', sub: 'Research, case studies & academic work', render: renderResearch },
     { slug: 'storytellers-cove', roman: 'VIII', name: 'The Storyteller’s Cove', sub: 'Blogs & articles', render: renderBlogs },
     { slug: 'broadcast', roman: 'IX', name: 'The Ship’s Broadcast', sub: 'Videos & YouTube playlists', render: renderVideos },
-    { slug: 'dossier', roman: 'X', name: 'The Captain’s Dossier', sub: 'Experience & education', render: renderDossier },
+    { slug: 'dossier', roman: 'X', name: 'The Captain’s Dossier', sub: 'CV, experience & education', render: renderDossier },
     { slug: 'message', roman: 'XI', name: 'Send a Message', sub: 'Contact information & message', render: renderMessage }
   ];
   var BY = {};
@@ -87,6 +87,8 @@
 
   // Take live URLs from the portfolio data instead of repeating them in the markup.
   function hydrate(d) {
+    var cv = $('#hud-cv');
+    if (cv && d.cv.download) { cv.href = d.cv.download.href; ext(cv); cv.setAttribute('aria-label', 'Open the CV (opens in a new tab)'); }
     var pro = d.contact.groups.filter(function (g) { return g.title === 'Professional'; })[0];
     if (pro) pro.links.forEach(function (l) {
       var a = $(l.name === 'GitHub' ? '#quick-github' : l.name === 'LinkedIn' ? '#quick-linkedin' : null);
@@ -102,7 +104,7 @@
     var info = {};
     d.contact.info.forEach(function (i) { info[i.label] = i.value; });
     var links = [];
-    p.links.forEach(function (l, n) { links.push(link(l.label, l.href, n === 0 ? 'btn gold' : 'btn', true)); });
+    p.links.forEach(function (l) { links.push(link(l.label === 'CV' ? 'Download CV' : l.label, l.href, l.label === 'CV' ? 'btn gold' : 'btn', true)); });
     return h('div', { class: 'log' },
       reveal(h('figure', { class: 'portrait' }, picture(p.avatar, 'Portrait of ' + p.name), h('figcaption', null, p.name))),
       reveal(h('div', { class: 'log-text' },
@@ -225,7 +227,8 @@
   function renderDossier(d) {
     var pro = d.contact.groups.filter(function (g) { return g.title === 'Professional'; })[0];
     return h('div', { class: 'shelf' },
-      reveal(h('p', { class: 'lead' }, 'Experience, education, achievements and volunteering.')),
+      reveal(h('p', { class: 'lead' }, d.cv.about)),
+      d.cv.download ? h('div', { class: 'actions' }, link('Download CV', d.cv.download.href, 'btn gold', true)) : null,
       reveal(h('ul', { class: 'papers' }, d.cv.highlights.map(function (t) { return h('li', null, t); }))),
       pro ? h('div', { class: 'actions' }, pro.links.map(function (l) { return link(l.name, l.href, 'btn alt', true); })) : null);
   }
