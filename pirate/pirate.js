@@ -204,10 +204,10 @@
   }
   function renderResearch(d) {
     return h('div', { class: 'shelf' },
-      reveal(h('p', { class: 'lead' }, 'Case studies and analytical write-ups. Each opens the full document in a new tab.')),
+      reveal(h('p', { class: 'lead' }, 'Publications, preprints and case studies.')),
       h('div', { class: 'grid' }, d.research.map(function (it, i) {
         var card = entryCard(it, i, { slug: 'research-guild' }, { compact: true, tech: false });
-        card.querySelector('.entry-body').insertBefore(h('p', { class: 'eyebrow' }, 'Journal entry ' + ['I', 'II', 'III', 'IV', 'V', 'VI'][i]), card.querySelector('.entry-title'));
+        card.querySelector('.entry-body').insertBefore(h('p', { class: 'eyebrow' }, it.status || 'Case study'), card.querySelector('.entry-title'));
         return card;
       })));
   }

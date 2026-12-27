@@ -105,6 +105,7 @@
         title: title,
         desc: desc,
         summary: meta.desc || desc,
+        status: [q('.pub-badge', el), q('.pub-date', el)].map(function (n) { return clean(txt(n)); }).filter(Boolean).join(' · '),   // publications only
         image: imgInfo(q('img', el)),
         links: qa('a.btn', el).map(linkInfo),
         hasPreview: !!q('.preview-btn', el),

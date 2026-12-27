@@ -852,6 +852,31 @@ main > section:not(.hero)::before { content: ""; position: absolute; top: 0; lef
 }
 #research .card h4 { margin-top: 1.2rem; }
 
+/* research: the publication list (date on the left, entry on the right) */
+.research-intro { max-width: 760px; margin: -1rem auto 2.4rem; text-align: center; color: var(--text-2); line-height: 1.7; }
+.research-intro p { margin: 0 0 1.2rem; }
+.pub-list { display: flex; flex-direction: column; gap: 1.2rem; max-width: 960px; margin: 0 auto; }
+#research .card.pub { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.6rem; padding: 1.7rem 1.8rem; }
+@media (hover: hover) {
+  #research .card.pub:hover { transform: translateY(-3px); }   /* long rows: a smaller lift than the small cards */
+}
+.pub-side { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
+.pub-badge { padding: .45rem .65rem; border-radius: 8px; font: 600 .66rem/1.35 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); box-shadow: inset 0 0 0 1px rgba(255, 201, 40, .4); }
+.pub-date { font: 700 1.35rem/1.1 var(--f-display); letter-spacing: .02em; color: var(--text); }
+#research .card.pub h4 { margin: 0 0 .6rem; padding: 0; font-size: 1.35rem; }
+#research .card.pub h4::before { content: none; }
+.pub-authors { font-size: .92rem; line-height: 1.55; color: var(--text-2); }
+.pub-authors b { font-weight: 700; color: var(--text); }
+.pub-venue { margin-top: .35rem; font-size: .86rem; line-height: 1.5; font-style: italic; color: var(--text-2); }
+#research .card.pub p { margin: .8rem 0 0; }
+#research .card.pub .card-actions { margin: 1.1rem 0 0; }
+.research-sub { margin: 3rem 0 1.4rem; text-align: center; font: 700 1.5rem/1.2 var(--f-display); letter-spacing: .02em; color: var(--text); }
+@media (max-width: 640px) {
+  #research .card.pub { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.3rem 1.2rem; }
+  .pub-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .pub-date { font-size: 1.05rem; }
+}
+
 /* ----- see more / see less ----- */
 #projects-grid .card:nth-child(n+4), #mygames-grid .card:nth-child(n+4), #certificates-grid .card:nth-child(n+4), #blogs-grid .card:nth-child(n+4) { display: none; }
 #projects-grid.show-all .card, #mygames-grid.show-all .card, #certificates-grid.show-all .card, #blogs-grid.show-all .card { display: flex; }
