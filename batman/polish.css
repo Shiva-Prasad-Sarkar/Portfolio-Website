@@ -144,6 +144,7 @@
 /* ---------- 00 · base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html {
+  font-size: 93.75%;          /* a little smaller than the browser default: every rem size follows */
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 14px);
@@ -934,53 +935,26 @@ main > section:not(.hero)::before { content: ""; position: absolute; top: 0; lef
 /* ==========================================================================
    50 · CV dossier · contact · footer
    ========================================================================== */
-.cv-content { max-width: 1060px; margin: 0 auto; }
+.cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; max-width: 1060px; margin: 0 auto; }
 .cv-card {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.6rem, 4vw, 3.4rem); align-items: center;
-  padding: clamp(1.7rem, 4.6vw, 3.4rem); border-radius: 30px;
-  background: linear-gradient(135deg, var(--surface-hi), var(--surface)); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--stroke-hi);
+  padding: clamp(1.4rem, 3vw, 2.1rem); border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface-hi), var(--surface)); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--stroke);
 }
-.cv-card::before {      /* oversized bat watermark */
-  content: ""; position: absolute; z-index: -1; right: -6%; top: 50%; width: 62%; aspect-ratio: 1.87; transform: translateY(-50%) rotate(-6deg);
-  background: radial-gradient(closest-side, rgba(255, 201, 40, .16), transparent 70%);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-56 -30 112 60'%3E%3Cg%3E%3Cpath id='h' d='M0 -12 L4 -23 L8.5 -12 Q10 -10 12 -10 C25 -21 40 -19 52 -6 Q46 1 41 2 Q38 10 30 8 Q25 15 17 10 Q13 13 8 13 L0 27 Z'/%3E%3Cuse href='%23h' transform='scale(-1 1)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-56 -30 112 60'%3E%3Cg%3E%3Cpath id='h' d='M0 -12 L4 -23 L8.5 -12 Q10 -10 12 -10 C25 -21 40 -19 52 -6 Q46 1 41 2 Q38 10 30 8 Q25 15 17 10 Q13 13 8 13 L0 27 Z'/%3E%3Cuse href='%23h' transform='scale(-1 1)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: .55;
-}
-.cv-card::after {       /* case-file ribbon */
-  content: "CASE FILE · 0079"; position: absolute; top: 1.2rem; right: -3.2rem; padding: .35rem 3.6rem; transform: rotate(35deg);
-  font: 700 .6rem/1 var(--f-mono); letter-spacing: .24em; color: var(--on-gold); background: var(--gold-grad); box-shadow: 0 8px 20px -8px var(--gold-glow);
-}
-.cv-info h4 { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; font: 800 clamp(1.7rem, 3.4vw, 2.4rem)/1.05 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
-.cv-info h4 .ic { width: 34px; height: 18px; margin: 0; color: var(--accent); }
-.cv-info > p { max-width: 60ch; margin-bottom: 1.6rem; color: var(--text-2); line-height: 1.7; }
-.cv-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.6rem; }
-.cv-highlights li { display: flex; align-items: flex-start; gap: .75rem; font-size: .93rem; line-height: 1.5; color: var(--text-2); }
-.cv-highlights li .ic { flex: none; width: 34px; height: 34px; margin: 0; padding: 8px; border-radius: 11px; color: var(--gold-text); background: var(--glass); box-shadow: inset 0 0 0 1px rgba(255, 201, 40, .3); stroke-width: 1.6; }
-.cv-actions { display: flex; flex-direction: column; gap: .8rem; min-width: 220px; }
-.cv-actions .btn { min-height: 52px; }
+.cv-card h4 { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.4rem; font: 700 1.4rem/1.1 var(--f-display); letter-spacing: .07em; text-transform: uppercase; color: var(--text); }
+.cv-card h4 .ic { flex: none; width: 38px; height: 38px; margin: 0; padding: 9px; border-radius: 12px; color: var(--gold-text); background: var(--glass); box-shadow: inset 0 0 0 1px rgba(255, 201, 40, .32); stroke-width: 1.6; }
+.cv-card ul { display: grid; gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+.cv-card li { padding-left: 1.1rem; border-left: 2px solid rgba(255, 201, 40, .35); }
+.cv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; }
+.cv-top strong { font-size: 1rem; line-height: 1.4; color: var(--text); }
+.cv-when { font: 600 .74rem/1.4 var(--f-mono); letter-spacing: .06em; white-space: nowrap; color: var(--gold-text); }
+.cv-where { font-size: .9rem; line-height: 1.5; color: var(--text-2); }
+.cv-what { margin: .3rem 0 0; font-size: .86rem; line-height: 1.6; color: var(--text-2); }
 
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 1.6rem; align-items: stretch; }
+.contact-grid { max-width: 640px; margin: 0 auto; }
 .contact-card {
   position: relative; padding: clamp(1.5rem, 3.4vw, 2.4rem); border-radius: var(--radius);
   background: linear-gradient(180deg, var(--surface-hi), var(--surface)); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--stroke);
 }
-.contact-card label { display: block; margin: 1.15rem 0 .5rem; font: 600 .7rem/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); }
-.contact-card label:first-child { margin-top: 0; }
-.contact-card input, .contact-card textarea {
-  display: block; width: 100%; padding: .95rem 1.1rem; border: 0; border-radius: 14px;
-  font: 400 1rem/1.5 var(--f-body); color: var(--text); background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--stroke-hi);
-  transition: box-shadow .3s ease, background .3s ease;
-}
-[data-theme="light"] .contact-card input, [data-theme="light"] .contact-card textarea { background: rgba(255, 255, 255, .8); }
-.contact-card textarea { min-height: 150px; resize: vertical; }
-form.contact-card { display: flex; flex-direction: column; }
-form.contact-card textarea { flex: 1 1 auto; }
-.contact-card input::placeholder, .contact-card textarea::placeholder { color: var(--muted); opacity: .75; }
-.contact-card input:focus, .contact-card textarea:focus { outline: none; background: rgba(255, 201, 40, .05); box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 5px rgba(255, 201, 40, .14); }
-.form-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
-.form-actions .btn, .form-actions .ghost { flex: 1 1 160px; min-height: 52px; }
 .contact-card h4 { margin-bottom: .5rem; font: 800 1.7rem/1.1 var(--f-display); letter-spacing: .05em; text-transform: uppercase; }
 .contact-card h4 .ic { width: 30px; height: 16px; color: var(--accent); }
 .social-category { margin-top: 1.4rem; }
@@ -996,7 +970,6 @@ form.contact-card textarea { flex: 1 1 auto; }
 .contact-info p { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font-size: .92rem; color: var(--text-2); }
 .contact-info strong { display: inline-flex; align-items: center; gap: .5rem; color: var(--text); }
 .contact-info strong .ic { margin: 0; color: var(--gold-text); }
-.contact-info a.ghost { min-height: 34px; padding: .3rem .85rem; font-size: .82rem; }
 
 footer { position: relative; margin-top: clamp(2rem, 5vw, 4rem); padding: clamp(5rem, 11vw, 9rem) 0 2.6rem; text-align: center; }
 footer p { position: relative; z-index: 1; font: 500 .85rem/1.7 var(--f-body); letter-spacing: .03em; color: var(--muted); }
@@ -1096,7 +1069,6 @@ html.batmode { filter: hue-rotate(45deg) saturate(1.5); }
 [data-theme="light"] .hero .tag { background: rgba(255, 255, 255, .65); }
 [data-theme="light"] .avatar-frame::after { background: linear-gradient(180deg, transparent 58%, rgba(20, 16, 6, .55) 100%); }
 [data-theme="light"] .stat { background: rgba(255, 201, 40, .16); box-shadow: inset 0 0 0 1px rgba(178, 125, 0, .35); }
-[data-theme="light"] .cv-card::before { opacity: .35; }
 [data-theme="light"] .nav-links a::after { background: #14161d; }
 [data-theme="light"] .to-top { color: #1a1405; }
 [data-theme="light"] .see-more-btn { color: #7a5400; background: rgba(255, 201, 40, .22); box-shadow: inset 0 0 0 1px rgba(138, 92, 0, .5), 0 16px 34px -18px var(--gold-glow); }
@@ -1110,7 +1082,6 @@ html.batmode { filter: hue-rotate(45deg) saturate(1.5); }
 @media (max-width: 1100px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); }
   .falling-icon:nth-child(n+11) { display: none; }
-  .cv-highlights { grid-template-columns: 1fr; }
 }
 @media (min-width: 961px) and (max-width: 1080px) {
   .brand p { display: none; }                 /* the full nav is showing but there is no room for the subtitle: drop it instead of clipping it with an ellipsis */
@@ -1124,14 +1095,11 @@ html.batmode { filter: hue-rotate(45deg) saturate(1.5); }
   .hero-card { width: 100%; max-width: 440px; margin: 0 auto; }
   .sc-signal { left: 78%; top: 3%; width: clamp(120px, 28vw, 200px); margin-left: calc(clamp(120px, 28vw, 200px) / -2); }
   .sc-beam { left: 62%; width: 30%; }
-  .skills-content, .stats-grid, .contact-grid { grid-template-columns: 1fr; }
-  .cv-card { grid-template-columns: 1fr; }
-  .cv-card::after { display: none; }
-  .cv-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
-  .cv-actions .btn { flex: 1 1 200px; }
+  .skills-content, .stats-grid, .cv-grid { grid-template-columns: 1fr; }
   .falling-icon:nth-child(n+7) { display: none; }
 }
 @media (max-width: 640px) {
+  html { font-size: 96.875%; }          /* phones: a smaller cut, so tiny labels stay readable */
   .brand h1 { font-size: 1.12rem; letter-spacing: .07em; }
   .brand p { display: none; }
   .logo-sq { width: 42px; height: 42px; }
@@ -1176,7 +1144,7 @@ html.batmode { filter: hue-rotate(45deg) saturate(1.5); }
   .section-title, .hero h2 strong, .brand h1, .stat h3 { background: none !important; color: #000 !important; -webkit-text-fill-color: #000; }
   .card, .skill-category, .contact-card, .cv-card, .stat-card { box-shadow: none !important; border: 1px solid #bbb; break-inside: avoid; background: #fff !important; }
   #projects-grid .card, #mygames-grid .card, #certificates-grid .card, #blogs-grid .card { display: flex !important; }
-  .card h4, .card p, .section-subtitle, .cv-info p, .cv-highlights li { color: #000 !important; }
+  .card h4, .card p, .section-subtitle, .cv-card h4, .cv-card strong, .cv-when, .cv-where, .cv-what { color: #000 !important; }
   main > section:not(.hero) { padding: 1.4rem 0; box-shadow: none; background: none; clip-path: none; }
   a { text-decoration: none; }
 }

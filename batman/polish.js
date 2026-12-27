@@ -3,7 +3,7 @@
  *
  * Replaces script.js on batman.html (batman-classic.html still uses the untouched script.js).
  * Everything the original script did is kept: loader + quotes, theme toggle (same localStorage key and the same
- * toast lines), mobile menu, active-section nav, See More / See Less, project preview modal, contact-form toast,
+ * toast lines), mobile menu, active-section nav, See More / See Less, project preview modal,
  * Konami code, back-to-top. New: scroll progress, header state, scroll reveal, count-up stats, hero parallax and
  * card tilt/spotlight, accessible modal (focus trap), fixed preview images.
  *
@@ -451,20 +451,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------ contact form (unchanged behaviour: a themed confirmation) */
-  function initContact() {
-    var form = $('#contact-form');
-    if (!form) return;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nameField = form.elements.name;
-      var name = (nameField && nameField.value.trim()) || 'Citizen of Gotham';
-      toast('Signal received, ' + name + '. The Dark Knight will respond within 24 hours.');
-      batSignal();
-      form.reset();
-    });
-  }
-
   /* ------------------------------------------------------------------ Konami easter egg (up up down down left right left right B A) */
   function initKonami() {
     var seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
@@ -494,7 +480,7 @@
   /* ------------------------------------------------------------------ boot */
   function boot() {
     [initLoader, initTheme, initMobileNav, initScroll, initActiveNav, initReveal, initCounters,
-     initHeroMotion, initCards, initFilters, initModal, initContact, initKonami, initLinks].forEach(function (fn) {
+     initHeroMotion, initCards, initFilters, initModal, initKonami, initLinks].forEach(function (fn) {
       try { fn(); } catch (err) { if (window.console) console.error('[batman polish] ' + fn.name + ' failed:', err); }
     });
   }

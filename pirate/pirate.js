@@ -74,7 +74,7 @@
     { slug: 'research-guild', roman: 'VII', name: 'The Research Guild', sub: 'Research, case studies & academic work', render: renderResearch },
     { slug: 'storytellers-cove', roman: 'VIII', name: 'The Storyteller’s Cove', sub: 'Blogs & articles', render: renderBlogs },
     { slug: 'broadcast', roman: 'IX', name: 'The Ship’s Broadcast', sub: 'Videos & YouTube playlists', render: renderVideos },
-    { slug: 'dossier', roman: 'X', name: 'The Captain’s Dossier', sub: 'CV & professional profile', render: renderDossier },
+    { slug: 'dossier', roman: 'X', name: 'The Captain’s Dossier', sub: 'Experience & education', render: renderDossier },
     { slug: 'message', roman: 'XI', name: 'Send a Message', sub: 'Contact information & message', render: renderMessage }
   ];
   var BY = {};
@@ -87,8 +87,6 @@
 
   // Take live URLs from the portfolio data instead of repeating them in the markup.
   function hydrate(d) {
-    var cv = $('#hud-cv');
-    if (cv && d.cv.download) { cv.href = d.cv.download.href; ext(cv); cv.setAttribute('aria-label', 'Download CV (opens in a new tab)'); }
     var pro = d.contact.groups.filter(function (g) { return g.title === 'Professional'; })[0];
     if (pro) pro.links.forEach(function (l) {
       var a = $(l.name === 'GitHub' ? '#quick-github' : l.name === 'LinkedIn' ? '#quick-linkedin' : null);
@@ -104,7 +102,7 @@
     var info = {};
     d.contact.info.forEach(function (i) { info[i.label] = i.value; });
     var links = [];
-    p.links.forEach(function (l) { links.push(link(l.label === 'CV' ? 'Download CV' : l.label, l.href, l.label === 'CV' ? 'btn gold' : 'btn', true)); });
+    p.links.forEach(function (l, n) { links.push(link(l.label, l.href, n === 0 ? 'btn gold' : 'btn', true)); });
     return h('div', { class: 'log' },
       reveal(h('figure', { class: 'portrait' }, picture(p.avatar, 'Portrait of ' + p.name), h('figcaption', null, p.name))),
       reveal(h('div', { class: 'log-text' },
@@ -225,21 +223,11 @@
   }
 
   function renderDossier(d) {
-    var alt = d.contact.info.filter(function (i) { return /second copy/i.test(i.label); })[0];
     var pro = d.contact.groups.filter(function (g) { return g.title === 'Professional'; })[0];
-    var dl = d.cv.download;
-    return h('div', { class: 'dossier' },
-      reveal(h('div', null,
-        h('p', { class: 'lead' }, d.cv.about),
-        h('h3', { class: 'rule' }, 'At a glance'),
-        h('ul', { class: 'papers' }, d.cv.highlights.map(function (t) { return h('li', null, t); })),
-        pro ? h('div', { class: 'actions' }, pro.links.map(function (l) { return link(l.name, l.href, 'btn alt', true); })) : null)),
-      reveal(h('div', { class: 'seal-card' },
-        h('div', { class: 'wax', 'aria-hidden': 'true' }, 'CV'),
-        h('h3', null, 'Download the CV'),
-        h('p', null, 'The complete professional profile, hosted on Google Drive.'),
-        dl ? link('Download CV', dl.href, 'btn gold', true) : null,
-        alt && alt.href ? link('Second copy', alt.href, 'btn alt', true) : null)));
+    return h('div', { class: 'shelf' },
+      reveal(h('p', { class: 'lead' }, 'Experience, education, achievements and volunteering.')),
+      reveal(h('ul', { class: 'papers' }, d.cv.highlights.map(function (t) { return h('li', null, t); }))),
+      pro ? h('div', { class: 'actions' }, pro.links.map(function (l) { return link(l.name, l.href, 'btn alt', true); })) : null);
   }
 
   function renderMessage(d) {

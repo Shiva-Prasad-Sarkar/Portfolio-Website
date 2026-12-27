@@ -41,7 +41,7 @@ under the GitHub Pages project path (`/Portfolio-Website/`) and on any other bas
 gold spotlight, section numerals, SVG icons instead of emoji, light/dark themes, motion that respects `prefers-reduced-motion`,
 and hover effects that only run on devices that can really hover (no "stuck" hover after a tap).
 **What did not:** every section, text, link, project, certificate and behaviour (theme toggle, mobile menu, See More, preview
-modal, contact form confirmation, Konami easter egg). A click or tap on a project card now opens its preview too - the hero tip
+modal, Konami easter egg; the contact form, which never sent anything, was removed later). A click or tap on a project card now opens its preview too - the hero tip
 always said so, but originally only the Preview button or the keyboard did.
 
 Fixes that came along: the failing external favicon, project previews whose image names did not exist, pinch-zoom that was
@@ -51,7 +51,7 @@ disabled, heading order and a few landmark / alt-text issues (axe-core reports 0
 **Hooks the pirate world relies on.** `pirate/pirate-data.js` reads `batman.html` with these selectors, so keep them when editing:
 `.hero h2 strong`, `.brand p`, `.hero .stat`, `.hero .avatar`, `.hero .cta-row a`, `#skills .skill-category`,
 `#problem-solving .platform-link / .stat-card a`, `#projects-grid .card` (with `h4`, `p`, `img`, `a.btn`, `.preview-btn`, `data-project`),
-the `.cv-*` blocks and the `#connect` contact details.
+`#cv .cv-card li` (with `strong`, `.cv-where`, `.cv-when`) and the `#connect` contact details.
 
 **Images.** Cards use `<picture><source type="image/webp" srcset="batman/img/<slug>.webp"><img src="original.png" loading="lazy" ...></picture>`;
 the original stays as the fallback. After adding a card with a new image run `python tools/make-thumbs.py` and commit
